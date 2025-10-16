@@ -1351,6 +1351,8 @@ var isWithinViewport = (el, scrollContainer) => {
 };
 Hooks.InfiniteScroll = {
   mounted() {
+    console.log("InfiniteScroll hook mounted, forcing scroll to top.");
+    window.scrollTo(0, 0);
     this.scrollContainer = findScrollContainer(this.el);
     let scrollBefore = scrollTop(this.scrollContainer);
     let topOverran = false;
